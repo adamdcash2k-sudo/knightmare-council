@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knightmare Council Boardroom</title>
+<meta name="description" content="Knightmare Productions executive council boardroom — holographic executives, Umbrix Chief of Staff at center.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="sigil">◈</div>
+  <h1>KNIGHTMARE COUNCIL</h1>
+  <p class="presiding" id="presiding"></p>
+  <p class="goal" id="goal"></p>
+</header>
+
+<main id="stage" aria-label="Council boardroom">
+  <div id="scene">
+    <div class="windows" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="candle left" aria-hidden="true"></div>
+    <div class="candle right" aria-hidden="true"></div>
+    <div id="members"></div>
+    <div class="table" aria-hidden="true">
+      <div class="table-top"><span class="table-sigil">◈</span></div>
+      <div class="table-front"></div>
+    </div>
+  </div>
+  <p class="hint" id="hint">Hover or tap an executive · Click to enter their report</p>
+</main>
+
+<section id="report" hidden aria-live="polite">
+  <button id="back" type="button">← Return to the table</button>
+  <div id="report-body"></div>
+</section>
+
+<footer>
+  <p id="filing"></p>
+  <p>Gates: no sends, spend, or publishing without Adam's approval · Canon locks only on Adam's word · After Dark readiness only until Meagan's explicit yes.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
