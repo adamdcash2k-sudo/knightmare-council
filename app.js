@@ -117,19 +117,21 @@
         (ruled === v ? ' class="ruled"' : "") + ">" + v.toUpperCase() + "</button>";
     }).join("");
     return (
+      '<div class="r-panes"><div class="r-pane r-left">' +
       '<div class="r-kicker">◆ EXECUTIVE REPORT · SEAT ' + esc(m.seat) + " / VII ◆</div>" +
       '<h3 class="name">' + esc(m.name.toUpperCase()) + "</h3>" +
       '<p class="r-role' + (m.side === "center" ? " solid" : "") + '">' + esc(m.role) + "</p>" +
       '<p class="r-sched">' + esc(m.schedule) + "</p>" +
       '<div class="r-sec"><h4>MANDATE</h4><p>' + esc(m.mandate) + "</p>" +
       "<p><strong>Projects:</strong> " + esc(m.projects) + "</p></div>" +
-      '<div class="r-sec"><h4>LATEST REPORT</h4><p>' + esc(m.headline) + "</p></div>" +
       '<div class="r-sec"><h4>AGENT TEAM — ' + m.agents.length + "</h4>" + agents + "</div>" +
+      '</div><div class="r-pane r-right">' +
+      '<div class="r-sec"><h4>LATEST REPORT</h4><p>' + esc(m.headline) + "</p></div>" +
       '<div class="r-sec"><h4>JAN – MAR PLAN</h4><ul>' + plan + "</ul></div>" +
       '<div class="r-sec"><h4>RULING QUEUE</h4><p>' + esc(m.ruling) + "</p>" +
       '<div class="ruling-btns">' + btns + "</div>" +
       (ruled ? '<p class="ruled-note">You ruled: ' + esc(ruled) + " (saved on this device)</p>" : "") +
-      "</div>"
+      "</div></div></div>"
     );
   }
 

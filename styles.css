@@ -320,3 +320,28 @@ video#hero{object-fit:cover}
   #crosslinks{position:static;transform:none;order:0;margin:10px auto}
   #crosslinks a{font-size:17px;padding:11px 14px}
 }
+
+/* Report v3: near full-screen double pane, huge type (Adam Dec 24) */
+#report{width:95vw;max-width:1600px;height:92svh;max-height:92svh;padding:34px 44px;overflow:auto}
+.r-panes{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.r-pane{min-width:0}
+.r-left{border-right:2px solid rgba(255,42,60,.35);padding-right:40px}
+#report h3.name{font-size:72px;line-height:1.05}
+.r-role{font-size:34px}
+.r-sched{font-size:26px}
+.r-kicker{font-size:22px}
+.r-sec h4{font-size:26px;letter-spacing:.18em}
+.r-sec p,.r-sec li{font-size:27px;line-height:1.65}
+.a-name{font-size:34px}.a-origin{font-size:24px}.a-role{font-size:27px}.a-kpi{font-size:24px}
+.ruling-btns button{font-size:28px;padding:28px 0}
+.ruled-note{font-size:25px}
+#report-close{font-size:24px;padding:18px 30px}
+@media (max-width:900px){
+  #report{width:97vw;height:94svh;padding:24px 22px}
+  .r-panes{grid-template-columns:1fr;gap:10px}
+  .r-left{border-right:none;padding-right:0}
+  #report h3.name{font-size:52px}
+  .r-role{font-size:29px}
+  .r-sec p,.r-sec li{font-size:25px}
+  .a-name{font-size:30px}
+}
