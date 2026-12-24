@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Knightmare Council Boardroom</title>
 <meta name="description" content="Knightmare Productions executive council boardroom — holographic executives, Umbrix Chief of Staff solid at center. Hover a seat, click for their report.">
-<link rel="stylesheet" href="styles.css?v=20261224c">
+<link rel="stylesheet" href="styles.css?v=20261224d">
 </head>
 <body>
 <main id="boardroom" aria-label="Knightmare Council boardroom">
@@ -43,6 +43,15 @@
     <p class="goal" id="goal"></p>
   </section>
 
+  <nav id="crosslinks" aria-label="Knightmare sites">
+    <a href="http://192.168.1.51:8770" title="Home: 192.168.1.51:8770 · Away (Tailscale): 100.124.244.127:8770">◈ DASHBOARD</a>
+    <a href="http://100.124.244.127:8770" title="Dashboard via Tailscale, away from home">DASH · AWAY</a>
+    <a href="https://adamdcash2k-sudo.github.io/news/">◈ GLOBE</a>
+    <a href="http://192.168.1.51:8790">◈ ARCADE</a>
+    <a href="https://github.com/adamdcash2k-sudo/knightmare-arcade">ARCADE · GITHUB</a>
+    <a href="https://mourningstar-command.vercel.app">◈ COMMAND</a>
+  </nav>
+
   <p id="hint">Hover an executive · Click to zoom into their report</p>
 
   <div id="scrim" hidden aria-hidden="true"></div>
@@ -67,6 +76,6 @@
 </main>
 
 <script src="data.js"></script>
-<script src="app.js?v=20261224c"></script>
+<script src="app.js?v=20261224d"></script>
 </body>
 </html>

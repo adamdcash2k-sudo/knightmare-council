@@ -308,3 +308,15 @@ video#hero{object-fit:cover}
   #back,#next{font-size:17px;min-width:120px}
   #filingbar p{font-size:17px}
 }
+
+/* Crosslinks to Knightmare sites: big readable nav */
+#crosslinks{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:6;
+  display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:96vw}
+#crosslinks a{background:#0a0508;color:var(--bone);border:2px solid var(--line);border-radius:10px;
+  font-size:19px;font-weight:700;letter-spacing:.1em;text-decoration:none;padding:13px 20px;
+  box-shadow:0 0 18px rgba(0,0,0,.8)}
+#crosslinks a:hover,#crosslinks a:focus{background:var(--blood);color:#fff;border-color:var(--blood2)}
+@media (max-width:760px){
+  #crosslinks{position:static;transform:none;order:0;margin:10px auto}
+  #crosslinks a{font-size:17px;padding:11px 14px}
+}
