@@ -47,16 +47,26 @@
   }
   tick(); setInterval(tick, 1000);
 
-  // Mapped seat zones over the hero art.
-  SEATS.forEach(function (s) {
+  // Mapped seats over the hero art. Each seat carries a feathered,
+  // figure-shaped glow copy of the hero (aligned pixel-for-pixel via
+  // --bgw/--bgl) so hovering brightens that one executive — no square.
+  SEATS.forEach(function (s, i) {
     var m = byId[s.id];
     var b = document.createElement("button");
     b.type = "button";
     b.className = "seat" + (m.side === "center" ? " center" : "");
     b.style.left = s.x + "%";
     b.style.width = s.w + "%";
+    // Glow copy registration: full-scene image scaled to seat width,
+    // offset so this figure lands exactly over itself.
+    b.style.setProperty("--bgw", (10000 / s.w) + "%");
+    b.style.setProperty("--bgl", (-(s.x - s.w / 2) / s.w * 100) + "%");
     b.setAttribute("aria-label", m.name + ", " + m.role + " — open report");
-    b.innerHTML = '<span class="plate"><span class="p-name">' + esc(m.name.toUpperCase()) +
+    b.innerHTML =
+      '<span class="halo" aria-hidden="true" style="animation-delay:' + (i * 0.7) + 's"></span>' +
+      '<span class="glow" aria-hidden="true" style="animation-delay:' + (i * 0.7) + 's">' +
+      '<img src="assets/boardroom-hero.webp" alt=""></span>' +
+      '<span class="plate"><span class="p-name">' + esc(m.name.toUpperCase()) +
       '</span><span class="p-role">' + esc(m.role) + "</span></span>";
     b.addEventListener("click", function () { openReport(m); });
     seatsEl.appendChild(b);
