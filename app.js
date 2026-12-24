@@ -26,6 +26,8 @@
   var reportBody = document.getElementById("report-body");
   var hint = document.getElementById("hint");
   var backBtn = document.getElementById("back");
+  var scrim = document.getElementById("scrim");
+  var closeBtn = document.getElementById("report-close");
   var nextBtn = document.getElementById("next");
   var current = null;
   var seatBtns = {}, navBtns = {};
@@ -144,6 +146,8 @@
     });
     reportBody.innerHTML = renderReport(m);
     report.hidden = false;
+    scrim.hidden = false;
+    document.body.classList.add("report-open");
     report.scrollTop = 0;
     backBtn.hidden = false;
     nextBtn.hidden = false;
@@ -168,6 +172,8 @@
   function backToTable() {
     current = null;
     report.hidden = true;
+    scrim.hidden = true;
+    document.body.classList.remove("report-open");
     backBtn.hidden = true;
     nextBtn.hidden = true;
     hint.style.opacity = "";
@@ -178,6 +184,8 @@
     });
   }
   backBtn.addEventListener("click", backToTable);
+  closeBtn.addEventListener("click", backToTable);
+  scrim.addEventListener("click", backToTable);
   nextBtn.addEventListener("click", function () {
     if (!current) return;
     var i = ordered.indexOf(current);

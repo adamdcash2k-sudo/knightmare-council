@@ -221,3 +221,90 @@ h2{margin:0;font-size:17px;letter-spacing:.2em;font-weight:600}
   #scene{transition:none}#report{animation:none}
   #hero,#flicker,#fog,#scanlines,#sigilpulse,.seat .glow,.seat .halo{animation:none}
 }
+
+/* ===== Dec 24 radical readability pass (Adam: "i still cant read it") =====
+   Solid near-black panels, no text over busy art, report = large centered
+   overlay. Animated loop video behind seats, poster = hero art fallback. */
+:root{--glass:#0a0508;--muted:#e3d3a8}
+html,body{font-size:22px;line-height:1.65}
+video#hero{object-fit:cover}
+#scrim{position:fixed;inset:0;z-index:14;background:rgba(0,0,0,.74)}
+.panel{background:#0a0508;border:2px solid var(--line);padding:20px 24px;backdrop-filter:none}
+.panel h2{font-size:21px;color:#fff}
+#session{max-width:460px}
+#scorecard{width:450px}
+#clock{font-size:20px;color:var(--bone)}
+.presiding{font-size:19px;line-height:1.55}
+.score-line{font-size:26px}
+.score-pct{font-size:19px;color:var(--bone)}
+.goal{font-size:20px;line-height:1.6;color:var(--bone)}
+#session-seats button{width:52px;height:52px;font-size:24px}
+#hint{font-size:21px;padding:13px 30px;background:#0a0508;border:2px solid rgba(255,42,60,.65);bottom:178px}
+.plate{background:#0a0508;border:2px solid var(--line);padding:14px 26px}
+.plate .p-name{font-size:27px}
+.plate .p-role{font-size:21px;color:var(--bone)}
+
+/* Report: centered overlay, at least 720px on desktop */
+#report{position:fixed;top:50%;left:50%;right:auto;bottom:auto;z-index:20;
+  transform:translate(-50%,-50%);
+  width:clamp(720px,64vw,920px);max-width:96vw;max-height:90svh;
+  background:#080408;border:2px solid var(--line);border-radius:14px;
+  padding:36px 44px 40px;backdrop-filter:none;
+  box-shadow:0 0 60px rgba(0,0,0,.95),0 0 34px rgba(255,42,60,.35);
+  animation:reportIn .35s ease}
+@keyframes reportIn{from{transform:translate(-50%,-47%);opacity:0}
+  to{transform:translate(-50%,-50%);opacity:1}}
+#report-close{position:sticky;top:0;float:right;z-index:2;
+  background:#1a060c;color:#fff;border:2px solid var(--blood2);border-radius:8px;
+  font-size:20px;letter-spacing:.14em;padding:14px 24px;margin:0 0 12px 16px}
+#report-close:hover{background:var(--blood)}
+.r-kicker{font-size:18px;color:var(--muted)}
+#report h3.name{font-size:54px}
+.r-role{font-size:27px}
+.r-sched{font-size:21px;color:var(--bone);margin-bottom:22px}
+.r-sec{padding:22px 0 10px}
+.r-sec h4{font-size:20px;margin-bottom:13px}
+.r-sec p,.r-sec li{font-size:23px;line-height:1.7;margin-bottom:15px;color:#fff8e8}
+.r-sec ul{padding-left:30px}
+.agent{margin-bottom:24px}
+.a-name{font-size:27px}
+.a-origin{font-size:20px;color:var(--muted)}
+.a-role{font-size:22px;margin:4px 0 6px}
+.a-kpi{font-size:20px;color:var(--muted)}
+.ruling-btns{gap:16px;margin:18px 0 12px}
+.ruling-btns button{padding:22px 0;font-size:22px;border-width:2px;border-radius:10px}
+.ruled-note{font-size:20px}
+
+/* Bottom nav + filing: big labels, solid bar */
+#seatnav{bottom:76px}
+#nav-seats{background:#0a0508;border:2px solid var(--line);padding:14px 22px;gap:10px}
+#nav-seats button{padding:6px 14px}
+#nav-seats .n-sigil{font-size:36px}
+#nav-seats .n-name{font-size:18px;letter-spacing:.12em;color:var(--bone)}
+#back,#next{background:#0a0508;border:2px solid var(--line);font-size:20px;min-width:150px;padding:14px 26px}
+#filingbar{background:#050204;border-top:2px solid rgba(255,42,60,.5);padding:16px 26px}
+#filingbar p{font-size:19px;line-height:1.6}
+#filingbar strong{font-size:19px}
+#filingbar .cal{font-size:32px}
+
+@media (max-width:900px){
+  #report{width:96vw;min-width:0;max-height:92svh;padding:26px 24px 32px}
+  #report h3.name{font-size:42px}
+  .r-role{font-size:24px}
+  .r-sec p,.r-sec li{font-size:21px;line-height:1.65}
+  .a-name{font-size:24px}.a-role{font-size:20px}
+  #report-close{font-size:18px;padding:12px 18px}
+}
+@media (max-width:760px){
+  html,body{font-size:20px}
+  .panel{padding:16px 18px}
+  .panel h2{font-size:18px}
+  #clock{font-size:17px}.presiding{font-size:17px}
+  .score-line{font-size:21px}.score-pct{font-size:16px}.goal{font-size:17px}
+  #hint{font-size:18px}
+  .plate .p-name{font-size:20px}.plate .p-role{font-size:16px}
+  #nav-seats .n-name{font-size:15px}
+  #nav-seats .n-sigil{font-size:28px}
+  #back,#next{font-size:17px;min-width:120px}
+  #filingbar p{font-size:17px}
+}
