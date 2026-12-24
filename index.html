@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Knightmare Council Boardroom</title>
 <meta name="description" content="Knightmare Productions executive council boardroom — holographic executives, Umbrix Chief of Staff solid at center. Hover a seat, click for their report.">
-<link rel="stylesheet" href="styles.css?v=20261224e">
+<link rel="stylesheet" href="styles.css?v=20261224f">
 </head>
 <body>
 <main id="boardroom" aria-label="Knightmare Council boardroom">
@@ -75,7 +75,22 @@
   </footer>
 </main>
 
+
+  <div id="ruling-modal" hidden role="dialog" aria-modal="true" aria-label="Submit ruling">
+    <div class="rm-box">
+      <h3 id="rm-title">RULING</h3>
+      <p id="rm-item"></p>
+      <label for="rm-note">Your note <span id="rm-required"></span></label>
+      <textarea id="rm-note" rows="4" placeholder="Add direction for the executive / Umbrix…"></textarea>
+      <div class="rm-btns">
+        <button id="rm-submit" type="button">SUBMIT RULING → GITHUB</button>
+        <button id="rm-copy" type="button">COPY FOR UMBRIX</button>
+        <button id="rm-cancel" type="button">CANCEL</button>
+      </div>
+      <p id="rm-status"></p>
+    </div>
+  </div>
 <script src="data.js"></script>
-<script src="app.js?v=20261224e"></script>
+<script src="app.js?v=20261224f"></script>
 </body>
 </html>

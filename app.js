@@ -153,23 +153,54 @@
     report.scrollTop = 0;
     backBtn.hidden = false;
     nextBtn.hidden = false;
-    reportBody.querySelectorAll("[data-ruling]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        try { localStorage.setItem(rulingKey(m), btn.dataset.ruling); } catch (e) {}
-        reportBody.innerHTML = renderReport(m);
-        wireRulings(m);
-      });
-    });
+    wireRulings(m);
+  }
+  var rulingModal=document.getElementById("ruling-modal"), rmTitle=document.getElementById("rm-title"),
+      rmItem=document.getElementById("rm-item"), rmNote=document.getElementById("rm-note"),
+      rmReq=document.getElementById("rm-required"), rmStatus=document.getElementById("rm-status"),
+      pendingRuling=null;
+  function rulingText(m, verdict, note){
+    return "RULING: " + m.name + " — " + verdict.toUpperCase() + "\n" +
+      "Executive: " + m.name + " (" + m.role + ")\n" +
+      "Item: " + m.ruling + "\n" +
+      "Verdict: " + verdict.toUpperCase() + "\n" +
+      "Adam note: " + (note || "(none)") + "\n" +
+      "Action: Umbrix route to " + m.name + " and their agent team, execute within gates (no sends/spend/publish without Adam approval; After Dark needs Meagan explicit yes), report back in TECH/IT and on this issue, then close.";
   }
   function wireRulings(m) {
     reportBody.querySelectorAll("[data-ruling]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        try { localStorage.setItem(rulingKey(m), btn.dataset.ruling); } catch (e) {}
-        reportBody.innerHTML = renderReport(m);
-        wireRulings(m);
+        pendingRuling={m:m, verdict:btn.dataset.ruling};
+        rmTitle.textContent=btn.dataset.ruling.toUpperCase()+" — "+m.name.toUpperCase();
+        rmItem.textContent=m.ruling;
+        rmReq.textContent=btn.dataset.ruling==="edit"?"(required for EDIT)":"(optional)";
+        rmNote.value=""; rmStatus.textContent="";
+        rulingModal.hidden=false; rmNote.focus();
       });
     });
   }
+  document.getElementById("rm-cancel").addEventListener("click",function(){rulingModal.hidden=true;pendingRuling=null;});
+  document.getElementById("rm-copy").addEventListener("click",function(){
+    if(!pendingRuling)return;
+    var note=rmNote.value.trim();
+    if(pendingRuling.verdict==="edit"&&!note){rmStatus.textContent="EDIT needs a note — tell them what to change.";return;}
+    var text=rulingText(pendingRuling.m,pendingRuling.verdict,note);
+    function done(){rmStatus.textContent="Copied. Paste it to Umbrix in chat and it actions.";}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){rmStatus.textContent=text;});}
+    else{rmStatus.textContent=text;}
+  });
+  document.getElementById("rm-submit").addEventListener("click",function(){
+    if(!pendingRuling)return;
+    var m=pendingRuling.m, verdict=pendingRuling.verdict, note=rmNote.value.trim();
+    if(verdict==="edit"&&!note){rmStatus.textContent="EDIT needs a note — tell them what to change.";return;}
+    try{localStorage.setItem(rulingKey(m),verdict);}catch(e){}
+    var title="RULING: "+m.name+" "+verdict.toUpperCase()+" — "+m.ruling.slice(0,80);
+    var body=rulingText(m,verdict,note);
+    var url="https://github.com/adamdcash2k-sudo/knightmare-council/issues/new?title="+encodeURIComponent(title)+"&body="+encodeURIComponent(body)+"&labels=ruling";
+    window.open(url,"_blank");
+    rmStatus.textContent="GitHub opened prefilled — tap Submit new issue there. Umbrix checks rulings daily and actions them.";
+    reportBody.innerHTML=renderReport(m); wireRulings(m);
+  });
 
   function backToTable() {
     current = null;

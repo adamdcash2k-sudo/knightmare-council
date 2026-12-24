@@ -345,3 +345,17 @@ video#hero{object-fit:cover}
   .r-sec p,.r-sec li{font-size:25px}
   .a-name{font-size:30px}
 }
+
+/* Ruling modal */
+#ruling-modal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center}
+#ruling-modal[hidden]{display:none}
+.rm-box{width:min(760px,94vw);background:#0a0508;border:3px solid var(--blood2);border-radius:16px;padding:36px 40px;box-shadow:0 0 60px rgba(255,42,60,.45)}
+.rm-box h3{font-size:44px;margin:0 0 14px;color:#fff}
+#rm-item{font-size:27px;line-height:1.55;color:var(--bone)}
+.rm-box label{font-size:24px;display:block;margin:20px 0 10px}
+#rm-note{width:100%;font-size:25px;line-height:1.5;padding:16px;background:#14070c;color:#fff;border:2px solid var(--line);border-radius:10px;font-family:inherit}
+.rm-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+.rm-btns button{font-size:23px;font-weight:700;letter-spacing:.06em;padding:20px 24px;border-radius:10px;border:2px solid var(--blood2);background:#1a060c;color:#fff}
+#rm-submit{background:var(--blood)}
+.rm-btns button:hover{background:var(--blood2)}
+#rm-status{font-size:23px;line-height:1.55;color:var(--gold);white-space:pre-wrap}
