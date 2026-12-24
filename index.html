@@ -4,40 +4,56 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Knightmare Council Boardroom</title>
-<meta name="description" content="Knightmare Productions executive council boardroom — holographic executives, Umbrix Chief of Staff at center.">
+<meta name="description" content="Knightmare Productions executive council boardroom — holographic executives, Umbrix Chief of Staff solid at center. Hover a seat, click for their report.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="masthead">
-  <div class="sigil">◈</div>
-  <h1>KNIGHTMARE COUNCIL</h1>
-  <p class="presiding" id="presiding"></p>
-  <p class="goal" id="goal"></p>
-</header>
-
-<main id="stage" aria-label="Council boardroom">
+<main id="boardroom" aria-label="Knightmare Council boardroom">
   <div id="scene">
-    <div class="windows" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="candle left" aria-hidden="true"></div>
-    <div class="candle right" aria-hidden="true"></div>
-    <div id="members"></div>
-    <div class="table" aria-hidden="true">
-      <div class="table-top"><span class="table-sigil">◈</span></div>
-      <div class="table-front"></div>
-    </div>
+    <img id="hero" src="assets/boardroom-hero.webp" alt="Knightmare Council seated at a long black table in a gothic cathedral boardroom. Umbrix, a violet cosmic shadow, sits solid at center; Vassago, Paimon, Dantalion, Belial, Bune and Marbas flank him as red holograms.">
+    <div id="seats" role="group" aria-label="Executive seats"></div>
+    <div id="vignette" aria-hidden="true"></div>
   </div>
-  <p class="hint" id="hint">Hover or tap an executive · Click to enter their report</p>
+
+  <!-- Council in session, top left (per Adam's interface mockup) -->
+  <section class="panel" id="session" aria-label="Council in session">
+    <div class="panel-head"><span class="sigil">◈</span>
+      <div><h2>COUNCIL IN SESSION</h2><p id="clock">—</p></div>
+    </div>
+    <div id="session-seats"></div>
+    <p class="presiding" id="presiding"></p>
+  </section>
+
+  <!-- Revenue scorecard, top right -->
+  <section class="panel" id="scorecard" aria-label="Revenue scorecard">
+    <h2>REVENUE SCORECARD</h2>
+    <p class="score-line"><strong>$0.89</strong> baseline → <strong>$1,000,000</strong> goal</p>
+    <div class="score-bar" role="progressbar" aria-valuemin="0" aria-valuemax="1000000" aria-valuenow="0.89" aria-label="Progress to one million dollars">
+      <span id="score-fill"></span>
+    </div>
+    <p class="score-pct">0.000089% · goal Sep 2027</p>
+    <p class="goal" id="goal"></p>
+  </section>
+
+  <p id="hint">Hover an executive · Click to zoom into their report</p>
+
+  <!-- Executive report, right -->
+  <aside id="report" hidden aria-live="polite" aria-label="Executive report">
+    <div id="report-body"></div>
+  </aside>
+
+  <!-- Bottom seat navigation -->
+  <nav id="seatnav" aria-label="Council seats">
+    <button id="back" type="button" hidden>◀ BACK<br>TO TABLE</button>
+    <div id="nav-seats"></div>
+    <button id="next" type="button" hidden>NEXT ▶</button>
+  </nav>
+
+  <footer id="filingbar">
+    <span class="cal" aria-hidden="true">▦</span>
+    <p><strong>FILING SCHEDULE:</strong> <span id="filing"></span></p>
+  </footer>
 </main>
-
-<section id="report" hidden aria-live="polite">
-  <button id="back" type="button">← Return to the table</button>
-  <div id="report-body"></div>
-</section>
-
-<footer>
-  <p id="filing"></p>
-  <p>Gates: no sends, spend, or publishing without Adam's approval · Canon locks only on Adam's word · After Dark readiness only until Meagan's explicit yes.</p>
-</footer>
 
 <script src="data.js"></script>
 <script src="app.js"></script>
