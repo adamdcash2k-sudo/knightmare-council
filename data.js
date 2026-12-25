@@ -15,9 +15,10 @@ window.COUNCIL = {
       plan: ["Jan: Asylum vocals Jan 9; songs locked Jan 16/30; podcast scripts.", "Feb: 3–4 songs finished Feb 13 — outreach gate can open at Adam's word.", "Mar: Asylum single Mar 6; podcast weekly."],
       agents: [
         { name: "Amdusias", origin: "Goetia duke of music and trumpets", role: "Audio Production Engineer", task: "Session prep at ready-state, mix/master checklists, sound design, podcast audio, release packaging. Adam touches guitar/vocals/arrangement only.", kpi: "Units ready; release checklist completion" },
-        { name: "Naberius", origin: "Goetia marquis of eloquence", role: "Worldbuilding / Novel Writer", task: "Saga/lore, Novel chapter-transmissions, podcast scripts, EBook lore drafts. Canon proposals only — nothing locks without Adam.", kpi: "Units drafted; canon questions resolved" }
+        { name: "Naberius", origin: "Goetia marquis of eloquence", role: "Worldbuilding / Novel Writer", task: "Saga/lore, Novel chapter-transmissions, podcast scripts, EBook lore drafts. Canon proposals only — nothing locks without Adam.", kpi: "Units drafted; canon questions resolved" },
+        { name: "Murmur", origin: "Goetia duke, herald of the dead", role: "Releases Agent", task: "Release calendar; DistroKid upload prep and Spotify editorial pitch timing (pitch 2–4 weeks pre-release, T-7 hard deadline); metadata/ISRC/UPC checklist; instrumental bounce tracking for every finished track; pre-save and Linktree/link upkeep. Draft/prep only — Adam approves every send and publish.", kpi: "Releases shipped on schedule; pitch windows never missed; metadata complete" }
       ],
-      ruling: "Content calendar edits pending (3C). Flag: team of 2 is tight — add releases agent at first release cycle."
+      ruling: "EXECUTED Dec 24: Releases agent Murmur added under Paimon (team of 3). Content calendar edits (3C) still pending Adam's edits."
     },
     {
       id: "vassago", seat: "III", name: "Vassago", role: "Expansion & Strategy", side: "left", slot: 1,
