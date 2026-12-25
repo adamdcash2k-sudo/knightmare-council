@@ -101,18 +101,6 @@
 
   function rulingKey(m) { return "council-ruling-" + m.id; }
 
-  var executedExecs = {};
-  fetch("https://api.github.com/repos/adamdcash2k-sudo/knightmare-council/issues?state=closed&per_page=50")
-    .then(function(r){return r.json();})
-    .then(function(list){
-      (list||[]).forEach(function(i){
-        var m=/RULING:\s*(\w+)/i.exec(i.title||"");
-        if(m) executedExecs[m[1].toLowerCase()] = i.number;
-      });
-      if(current){ reportBody.innerHTML = renderReport(current); wireRulings(current); }
-    }).catch(function(){});
-
-
   function renderReport(m) {
     var agents = m.agents.map(function (a) {
       return '<div class="agent"><span class="a-name">' + esc(a.name) + '</span> ' +
@@ -142,7 +130,7 @@
       '<div class="r-sec"><h4>JAN – MAR PLAN</h4><ul>' + plan + "</ul></div>" +
       '<div class="r-sec"><h4>RULING QUEUE</h4><p>' + esc(m.ruling) + "</p>" +
       '<div class="ruling-btns">' + btns + "</div>" +
-      (executedExecs[m.id] ? '<p class="ruled-note">✓ Executed — GitHub issue #' + executedExecs[m.id] + ' closed</p>' : (ruled ? '<p class="ruled-note">You ruled: ' + esc(ruled) + " (saved on this device)</p>" : "")) +
+      (ruled ? '<p class="ruled-note">You ruled: ' + esc(ruled) + " (saved on this device)</p>" : "") +
       "</div></div></div>"
     );
   }
