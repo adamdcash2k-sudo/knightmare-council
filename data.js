@@ -33,7 +33,7 @@ window.COUNCIL = {
         { name: "Zepar", origin: "Goetia duke who moves hearts", role: "Lead Generation Outreach", task: "Qualified leads (playlists, blogs, podcasts, venues, press) with personalized pitch drafts. Prep-only until Adam opens outreach (14A hold).", kpi: "Leads added; pitch drafts tap-ready" },
         { name: "Agares", origin: "Goetia duke of languages", role: "Social Media / Links / Websites", task: "Distribution machinery: posting pipeline drafts, link pages, website placement, SEO. Nothing published unapproved.", kpi: "Drafts ready/week; funnel steps live; reach trend" }
       ],
-      ruling: "Salt Lick confirmations + song links; New Music USA slate pick."
+      ruling: "EXECUTED Dec 24: Salt Lick links + checklist in packet. NEXT: New Music USA Creator Fund draft decision (closes Jan 7); Salt Lick budget tier + live video confirm."
     },
     {
       id: "dantalion", seat: "IV", name: "Dantalion", role: "Brand & Audience", side: "left", slot: 2,
@@ -48,7 +48,7 @@ window.COUNCIL = {
         { name: "Raum", origin: "Goetia earl of secrets", role: "Audience Psychology & Communications", task: "Why people watch/stay/buy; hook psychology; comms in Adam's voice; conversion-leak diagnosis.", kpi: "Insights applied; watch-time trend" },
         { name: "Botis", origin: "Goetia president of reconciliation", role: "Community Development Manager", task: "Community rituals and retention; email growth prep; fan initiation paths.", kpi: "Community growth/retention; repeat engagement" }
       ],
-      ruling: "Lead magnet waits on Adam's Knightmare Productions email access."
+      ruling: "EXECUTED Dec 24: alias access confirmed, funnel verified, ops doc written. NEXT: approve draft receipt/follow-up copy."
     },
     {
       id: "umbrix", seat: "I", name: "Umbrix", role: "Chief of Staff", side: "center", slot: 0,
@@ -88,14 +88,14 @@ window.COUNCIL = {
       mandate: "Tangible and physical items: merch, stores, clothing, collectibles, product development, manufacturing, distribution, commerce.",
       projects: "Merch/Printify core, replica keys, Tarot physical deck (deck built before pricing), candles/relics, Gumroad/store offers.",
       schedule: "Files Fri 08:10 CT",
-      headline: "Workday 1: true baseline $0.89 all-time verified revenue, $0/week. 5 listings tap-ready. Closest dollar: Greer's Cross Timbers email, blocked on Outlook login.",
+      headline: "Dec 24: Greer's Cross Timbers pilot email SENT from Knightmare alias, verified in Sent Items. Baseline $0.89 all-time; watching Phil reply.",
       plan: ["Jan: listings ready; Tarot print specs.", "Feb: merch core live when Printify/Stripe hold lifts; deck preorder if art locks.", "Mar: bundles tied to Descent/Tarot launches."],
       agents: [
         { name: "Mammon", origin: "Demon prince of wealth", role: "Revenue Analyst / Bookkeeper", task: "Financial state by product line, actual vs projected with source/period, cash runway.", kpi: "Actual revenue/week; forecast accuracy" },
         { name: "Decarabia", origin: "Goetia marquis of gems and herbs", role: "Product Development Manager", task: "Physical product design/sourcing prep: apparel, patches, replica keys/QR, candles, Tarot print specs. No spend unapproved.", kpi: "Products ready to list; margin math complete" },
         { name: "Seere", origin: "Goetia prince of swift transport", role: "E-commerce, Distribution & Offers", task: "Store listings, bundles, pricing/offer architecture, fulfillment readiness. Printify/Stripe hold stands.", kpi: "Listings tap-ready; conversion/AOV once live" }
       ],
-      ruling: "Outlook login update (1A) unblocks Greer's $99 pilot. Tarot pricing after deck built (Adam)."
+      ruling: "EXECUTED Dec 24: Greer's pilot email SENT 5:35 PM CT, verified. NEXT: watch Phil reply; Tarot pricing after deck built."
     },
     {
       id: "marbas", seat: "VII", name: "Marbas", role: "Knightmare Tech", side: "right", slot: 2,
